@@ -1,1 +1,37 @@
+# Byte-compiled / optimized / DLL files
 __pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.env/
+*.env
+
+# Flask instance folder (if used)
+instance/
+
+# SQLite database (if you use one locally)
+*.sqlite3
+*.db
+
+# Logs
+*.log
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+
+# IDE/editor configs
+.devcontainer/
+.vscode/
+.idea/
+.venv/
+
+# Render/Railway deployment cache
+.cache/

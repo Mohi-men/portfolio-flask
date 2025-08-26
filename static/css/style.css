@@ -1,0 +1,253 @@
+/* === Global Reset === */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { height: 100%; }
+
+body {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background: #f9f9f9;
+    color: #222;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* === Header & Navigation === */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #333;
+    color: #fff;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    transition: box-shadow 0.3s ease;
+}
+
+header h1 { font-size: 1.4rem; flex: 1 1 auto; }
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    overflow: hidden;
+}
+
+nav a {
+    position: relative;
+    color: #fff;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: 500;
+    transition: color 0.3s;
+    padding-bottom: 5px;
+}
+nav a::after {
+    content: "";
+    position: absolute; left: 0; bottom: 0;
+    width: 0%; height: 2px;
+    background: #ff9800;
+    transition: width 0.3s ease-in-out;
+}
+nav a:hover::after { width: 100%; }
+nav a.active::after { width: 100%; }
+
+#theme-toggle {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #fff;
+    margin-left: 10px;
+}
+
+/* === Animated Hamburger === */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 22px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1100;
+}
+.menu-toggle .bar {
+    height: 3px; width: 100%;
+    background-color: #fff;
+    border-radius: 2px;
+    transition: all 0.3s ease-in-out;
+}
+.menu-toggle.active .bar:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+.menu-toggle.active .bar:nth-child(2) { opacity: 0; }
+.menu-toggle.active .bar:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* === Mobile Nav === */
+@media (max-width: 768px) {
+    .menu-toggle { display: flex; }
+    nav {
+        flex-direction: column;
+        width: 100%;
+        background: #333;
+        max-height: 0;
+        opacity: 0;
+    }
+    nav.show {
+        max-height: 500px; /* enough for menu */
+        opacity: 1;
+    }
+    nav a {
+        display: block;
+        margin: 8px 20px;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    nav a:last-child { border-bottom: none; }
+}
+
+/* === Main Content === */
+main {
+    flex: 1;
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+    background: transparent;
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #444;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 5px;
+}
+
+/* === Hero Intro Section (Light Mode Gradient) === */
+.intro {
+    text-align: center;
+    padding: 60px 20px;
+    margin-bottom: 40px;
+    background: linear-gradient(180deg, #fdfdfd, #f3f3f3);
+    border-radius: 12px;
+    color: #222;
+}
+.profile-pic {
+    width: 30vw; max-width: 160px; min-width: 100px;
+    height: auto;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    border: 4px solid #ff9800;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.5);
+}
+.intro h2 { font-size: clamp(1.2rem, 4vw, 1.6rem); margin-bottom: 15px; }
+.intro p {
+    max-width: 700px;
+    margin: 0 auto 25px auto;
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    line-height: 1.6;
+    color: #444;
+}
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* === Buttons === */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    margin: 8px 0;
+    background: #ff9800; color: #fff;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.2s ease;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+}
+.btn:hover { background: #e68900; transform: scale(1.05); }
+
+.btn-small {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-top: 8px;
+    background: #333; color: #fff;
+    border-radius: 20px;
+    font-size: clamp(0.75rem, 1.8vw, 0.85rem);
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s ease;
+}
+.btn-small:hover { background: #555; transform: scale(1.05); }
+
+/* === Highlights Section === */
+.highlights { margin-top: 30px; }
+.highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+.card {
+    background: #fff;
+    border-left: 4px solid #ff9800;
+    padding: 20px;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-height: 200px;
+    display: flex; flex-direction: column; justify-content: space-between;
+}
+.card h3 { margin-bottom: 10px; color: #222; font-size: clamp(1rem, 2.5vw, 1.2rem); }
+.card:hover { transform: translateY(-5px); box-shadow: 0px 6px 12px rgba(0,0,0,0.2); }
+
+/* === Generic Sections === */
+.job, .project, .edu, .certificate, .achievement, .research-interests {
+    margin-bottom: 25px;
+    padding: 15px;
+    border-left: 4px solid #ff9800;
+    background: #fff;
+    box-shadow: 0px 2px 4px rgba(0,0,0,0.1);
+}
+.job h3, .project h3, .edu h3 { margin-bottom: 5px; color: #222; }
+
+/* === Footer === */
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #333; color: #fff;
+    margin-top: auto;
+}
+footer a { color: #ff9800; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* === Responsive Breakpoints === */
+@media (max-width: 992px) {
+    main { max-width: 90%; padding: 15px; }
+}
+@media (max-width: 600px) {
+    .intro { padding: 40px 15px; }
+    .highlight-grid { grid-template-columns: 1fr; }
+    .btn { width: 100%; text-align: center; }
+}
+
+/* === Animations === */
+section, .job, .project, .edu, .certificate, .achievement, .research-interests {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.animate { opacity: 1 !important; transform: translateY(0) !important; }
+
+/* === Page Transition === */
+body { opacity: 1; transition: opacity 0.4s ease-in-out; }
+body.fade-out { opacity: 0; }

@@ -1,0 +1,50 @@
+body.dark-mode { background-color: #121212 !important; color: #eee; }
+
+/* Headings */
+body.dark-mode h2 { color: #fff; border-bottom: 2px solid #444; }
+
+/* Hero Gradient */
+body.dark-mode .intro {
+    background: linear-gradient(180deg, #1e1e1e, #121212);
+    color: #fff;
+}
+body.dark-mode .intro p { color: #ddd; }
+
+/* Sections & Cards */
+body.dark-mode main,
+body.dark-mode .highlights,
+body.dark-mode .job,
+body.dark-mode .project,
+body.dark-mode .edu,
+body.dark-mode .certificate,
+body.dark-mode .achievement,
+body.dark-mode .research-interests { background: transparent !important; }
+
+body.dark-mode .card,
+body.dark-mode .job,
+body.dark-mode .project,
+body.dark-mode .edu,
+body.dark-mode .certificate,
+body.dark-mode .achievement,
+body.dark-mode .research-interests {
+    background: #1e1e1e !important;
+    color: #eee;
+    box-shadow: 0px 2px 6px rgba(255,255,255,0.05);
+}
+body.dark-mode .card h3,
+body.dark-mode .job h3,
+body.dark-mode .edu h3 { color: #fff; }
+
+/* Buttons */
+body.dark-mode .btn { background: #ff9800; color: #fff; }
+body.dark-mode .btn:hover { background: #e68900; }
+body.dark-mode .btn-small { background: #444; color: #fff; }
+body.dark-mode .btn-small:hover { background: #666; }
+
+/* Header & Footer */
+body.dark-mode header, body.dark-mode footer { background: #1e1e1e; color: #bbb; }
+
+/* Nav Links */
+body.dark-mode nav a { color: #ddd; }
+body.dark-mode nav a:hover { color: #ff9800; }
+body.dark-mode nav a::after { background: #ff9800; }

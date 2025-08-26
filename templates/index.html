@@ -1,19 +1,51 @@
-<head>
-    <title>{{ title }}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+{% extends "base.html" %}
+{% block content %}
+<section class="intro">
+    <img src="{{ url_for('static', filename='images/profile.jpeg') }}" alt="Profile" class="profile-pic">
+    <h2>Test Automation Engineer | Cyber Security & Networking | Research Enthusiast | AI Explorer</h2>
+    <p>
+        Experienced Automation Engineer with nearly 2 years in the field, skilled in test automation, CI/CD, and Agile 
+        practices. Currently pursuing a Master's in Information Technology (Cyber Security & Networking), with a strong 
+        passion for research and Artificial Intelligence. Enthusiastic about contributing to cutting-edge projects, 
+        solving complex problems, and continuously expanding expertise in both software quality and emerging technologies.
+    </p>
 
-<body>
-    <div class="App">
-        <header class="App-header">
-            <img src="{{ url_for('static', filename='Octocat.png') }}" class="App-logo" alt="logo" />
-            <p>
-                GitHub Codespaces <span class="heart">♥️</span> Flask
-            </p>
-            <p class="small">
-                Edit <code>templates/index.html</code> and refresh to see your changes!
-            </p>
-        </header>
+    <!-- Quick Action Buttons -->
+    <div class="social-links">
+        <a href="https://github.com/Mohi-men" class="btn" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/mohiiimen/" class="btn" target="_blank">LinkedIn</a>
+        <a href="https://codeforces.com/profile/" class="btn" target="_blank">Codeforces</a>
+        <a href="https://scholar.google.com/" class="btn" target="_blank">Google Scholar</a>
     </div>
-</body>
+</section>
 
-</html>
+<!-- Highlights Section -->
+<section class="highlights">
+    <h2>Highlights</h2>
+    <div class="highlight-grid">
+        <div class="card">
+            <h3>Work Experience</h3>
+            <p>Worked as Automation Engineer & Intern at a1qa, developing automated tests using .NET, Selenium, GitLab CI/CD, Java, and Agile practices.</p>
+            <a href="{{ url_for('experience') }}" class="btn-small">View More →</a>
+        </div>
+
+        <div class="card">
+            <h3>Projects</h3>
+            <p>Developed real-world software projects including Antivaly (E-commerce app), Superstore Management System, and NFA to DFA Converter.</p>
+            <a href="{{ url_for('projects') }}" class="btn-small">View Projects →</a>
+        </div>
+
+        <div class="card">
+            <h3>Skills</h3>
+            <p>Skilled in .NET, Java, Python, Selenium, Playwright, Docker, GitLab, AngularJS, MySQL, and Linux with strong CI/CD and Agile practices.</p>
+            <a href="{{ url_for('skills') }}" class="btn-small">See Skills →</a>
+        </div>
+
+        <div class="card">
+            <h3>Research & AI</h3>
+            <p>Exploring AI-driven solutions in healthcare, cyber security, test automation, and data science with a strong enthusiasm for applied research.</p>
+            <a href="{{ url_for('research') }}" class="btn-small">Discover More →</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
